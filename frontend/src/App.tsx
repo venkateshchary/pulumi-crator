@@ -25,7 +25,7 @@ function App() {
     /*
       if p.id matches with input id
         then
-        it creates a shallow copy of that post object {...p} and overwrites its likedCount property by 1
+        it creates a shallow copy of that post object {...p} it sets it to the old value plus 1
         else
         it return the original post object p completely unchanged
     */
@@ -72,10 +72,10 @@ function App() {
           />
         </Box>
         <Stack spacing={2}>
-          {visiblePosts.length>0 ?(visiblePosts.map((post) => (
+          {visiblePosts.length>0 ?(visiblePosts.map((post, index) => (
             <PostCard key={post.id} {...post} onLike={handleLike} />
           ))) : (
-              <Typography variant="body1" color="textSecondary">No posts found</Typography>
+              <Typography variant="body1" color="text.secondary">No posts found</Typography>
           )}
 
         </Stack>

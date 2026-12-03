@@ -59,3 +59,8 @@ const [liked, setLiked] = useState(0);
 ```
 
 [images/state_conf.png](images/state_conf.png)
+
+## Things to remember
+1. State belongs to a mounted instance, and unmounting destroys it.
+2. A key decides which old instance a new element is matched to: id keys match by identity, index keys match by position.
+3. State that must outlive visibility (likes) belongs in a parent that stays mounted. State that is fine to lose (a card's expand toggle) can stay local.
