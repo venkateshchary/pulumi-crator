@@ -6,6 +6,10 @@ import {
   Stack,
 } from "@mui/material";
 import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import { useState, useEffect } from "react";
+
 
 interface PostCardProps {
   id: number;
@@ -15,7 +19,15 @@ interface PostCardProps {
   likedCount: number;
   onLike: (id: number) => void;
 }
+
+
 export default function PostCard({ id, title, excerpt, date, likedCount, onLike }: PostCardProps) {
+
+  const [expanded, setExpanded] = useState(false);
+
+  const expandCard = (id: number) => {
+    setExpanded((prev) => !prev);
+  }
 
   return (
     <Card variant="outlined">
@@ -26,9 +38,12 @@ export default function PostCard({ id, title, excerpt, date, likedCount, onLike 
           <Typography variant="caption" color="text.secondary">
             {date}
           </Typography>
-          <IconButton size="small" onClick={()=>onLike(id)}>
-            <ThumbUpIcon></ThumbUpIcon>
+          <IconButton size="small" aria-label="like post" onClick={()=>onLike(id)}>
+            <ThumbUpIcon/>
             <Typography variant="caption" sx={{ml:1}}>{likedCount}</Typography>
+          </IconButton>
+          <IconButton aria-label="expand post" onClick={()=>expandCard(id)}>
+            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
           </IconButton>
         </Stack>
       </CardContent>
