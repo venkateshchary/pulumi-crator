@@ -22,7 +22,7 @@ function App() {
     <Box>
       <AppBar position="static">
         <Toolbar>
-          <IconButton size="large" edge="start" color="inherit" component={Link} to="/">
+          <IconButton size="large" edge="start" color="inherit" component={Link} to="/" aria-label="home">
             <BugReportIcon />
           </IconButton>
           <Typography variant="h6" sx={{ flexGrow: 1 }} component="div">
