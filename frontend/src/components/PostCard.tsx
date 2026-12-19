@@ -8,7 +8,7 @@ import {
 import ThumbUpIcon from '@mui/icons-material/ThumbUp';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 
 interface PostCardProps {
@@ -26,6 +26,7 @@ export default function PostCard({ id, title, excerpt, date, likedCount, onLike 
   const [expanded, setExpanded] = useState(false);
 
   const expandCard = (id: number) => {
+    console.log("id:", id);
     setExpanded((prev) => !prev);
   }
 

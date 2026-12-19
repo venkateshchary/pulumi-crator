@@ -53,7 +53,7 @@ export default function BlogList() {
       </Box>
       <Stack spacing={2}>
         {visiblePosts.length > 0 ? (
-          visiblePosts.map((post, index) => (
+          visiblePosts.map((post,) => (
             <PostCard key={post.id} {...post} onLike={handleLike} />
           ))
         ) : (
