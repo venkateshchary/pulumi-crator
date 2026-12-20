@@ -16,6 +16,8 @@ import { Route, Routes, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import NotFoundPage from "./pages/NotFound";
 import BlogList from "./pages/BlogList";
+import Contact from "./pages/Contact";
+import About from "./pages/About";
 
 function App() {
   return (
@@ -38,6 +40,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/blogs" element={<BlogList />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About/>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Box>
