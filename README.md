@@ -1,4 +1,4 @@
-[![.github/workflows/deploy.yml](https://github.com/venkateshchary/pulumi-crator/actions/workflows/deploy.yml/badge.svg)](https://github.com/venkateshchary/pulumi-crator/actions/workflows/build_and_deploy.yml)
+[![.github/workflows/deploy.yml](https://github.com/venkateshchary/pulumi-crator/actions/workflows/build_and_deploy.yml/badge.svg)](https://github.com/venkateshchary/pulumi-crator/actions/workflows/build_and_deploy.yml)
  
 Site Available on: https://hungrybug.in
 
