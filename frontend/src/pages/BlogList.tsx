@@ -1,34 +1,26 @@
 import { Box, TextField, Container, Stack, Typography } from "@mui/material";
 import PostCard from "../components/PostCard";
-import { useState, type ChangeEvent } from "react";
-import { posts as initialPosts } from "../data/post";
+import {type ChangeEvent, useState } from "react";
 
+interface PostCardProps {
+  id: number;
+  title: string;
+  excerpt: string;
+  date: string;
+};
 
-export default function BlogList() {
-  console.log("I am called..");
+interface BlogListProps{
+  like: (id: number) => void;
+  posts: PostCardProps[]
+};
+
+export default function BlogList({ posts, like }: BlogListProps) {
+
   const [query, setQuery] = useState("");
-
-  const [posts, setPosts] = useState(initialPosts);
-
-  const handleLike = (id: number) => {
-    console.log("received likes for post id:", id);
-    /*
-      if p.id matches with input id
-        then
-        it creates a shallow copy of that post object {...p} it sets it to the old value plus 1
-        else
-        it return the original post object p completely unchanged
-    */
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, likedCount: p.likedCount + 1 } : p,
-      ),
-    );
-  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     /* Search Handler */
-    console.log("e:", e.target.value);
+    console.log("handle on change value:", e.target.value);
     setQuery(e.target.value);
   };
 
@@ -36,7 +28,11 @@ export default function BlogList() {
     /* Search Handler function */
     post.title.toLowerCase().includes(query.toLowerCase()),
   );
-  console.log("visible Posts: ", visiblePosts.length);
+
+  console.log("Entering into bloglist ..");
+  console.log("visible posts:", visiblePosts);
+  console.log("like:", like);
+  console.log("query:", query);
 
   return (
     <Container maxWidth="sm" sx={{ mt: 3, boxShadow: 3, p: 4, border: 2 }}>
@@ -54,7 +50,7 @@ export default function BlogList() {
       <Stack spacing={2}>
         {visiblePosts.length > 0 ? (
           visiblePosts.map((post,) => (
-            <PostCard key={post.id} {...post} onLike={handleLike} />
+            <PostCard key={post.id} {...post} onLike={like} />
           ))
         ) : (
           <Typography variant="body1" color="text.secondary">

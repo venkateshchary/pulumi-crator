@@ -22,7 +22,7 @@ interface PostCardProps {
 
 
 export default function PostCard({ id, title, excerpt, date, likedCount, onLike }: PostCardProps) {
-
+  console.log("postcard ..");
   const [expanded, setExpanded] = useState(false);
 
   const expandCard = (id: number) => {
